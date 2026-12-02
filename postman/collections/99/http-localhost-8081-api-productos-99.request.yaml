@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://localhost:8081/api/productos/99
+description: ""
+url: http://localhost:8081/api/productos/99
+method: PUT
+body:
+  type: json
+  content: '{ "nombre": "Prueba", "precio": 10.0 }'
+order: 1000
