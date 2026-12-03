@@ -45,7 +45,7 @@ public class ProductoController {
     @PutMapping("/{id}")
     public ResponseEntity<ProductoResponse> actualizar(@PathVariable Long id, @RequestBody ProductoRequest productoRequest) {
         try {
-            Producto producto = new Producto(null, productoRequest.nombre(), productoRequest.precio());
+            Producto producto = new Producto(id, productoRequest.nombre(), productoRequest.precio());
             Producto productoActualizado = productoService.actualizar(id,  producto);
             return ResponseEntity.ok(aResponse(productoActualizado));
         } catch (IllegalArgumentException e) {
