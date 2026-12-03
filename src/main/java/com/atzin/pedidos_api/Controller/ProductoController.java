@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import java.util.Optional;
 import org.springframework.http.ResponseEntity;
+import com.atzin.pedidos_api.Dto.ProductoRequest;
+import com.atzin.pedidos_api.Dto.ProductoResponse;
 
 @RestController
 @RequestMapping("/api/productos")
@@ -26,12 +28,6 @@ public class ProductoController {
     @GetMapping
     public List<Producto> listar() {
         return productoService.listar();
-    }
-
-    @PostMapping
-    public ResponseEntity<Producto> crear(@RequestBody Producto producto) {
-        Producto nuevoProducto = productoService.crear(producto);
-        return ResponseEntity.status(201).body(nuevoProducto);
     }
 
     @GetMapping("/{id}")
@@ -61,4 +57,12 @@ public class ProductoController {
         }
     }
 
+    @PostMapping
+    public ResponseEntity<ProductoResponse> crear(@RequestBody ProductoRequest productoRequest) {
+        Producto producto = new Producto(null, productoRequest.nombre(), productoRequest.precio());
+        Producto nuevoProducto = productoService.crear(producto);
+        ProductoResponse productoResponse = new ProductoResponse(nuevoProducto.id(), nuevoProducto.nombre(),
+                nuevoProducto.precio());
+        return ResponseEntity.status(201).body(productoResponse);
+    }
 }

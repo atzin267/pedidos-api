@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://localhost:8081/api/productos
+description: ""
+url: http://localhost:8081/api/productos
+method: POST
+body:
+  type: json
+  content: '{ "id": 999, "nombre": "Mouse", "precio": 300.0 }'
+order: 2000
