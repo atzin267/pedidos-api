@@ -26,22 +26,28 @@ public class ProductoController {
     }
 
     @GetMapping
-    public List<Producto> listar() {
-        return productoService.listar();
+    public ResponseEntity<List<ProductoResponse>> listar() {
+        return ResponseEntity.ok(
+                productoService.listar()
+                        .stream()
+                        .map(this::aResponse)
+                        .toList());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Producto> obtenerPorId(@PathVariable Long id) {
+    public ResponseEntity<ProductoResponse> obtenerPorId(@PathVariable Long id) {
         Optional<Producto> producto = productoService.obtenerPorId(id);
-        return producto.map(ResponseEntity::ok)
+        return producto.map(this::aResponse)
+                .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Producto> actualizar(@PathVariable Long id, @RequestBody Producto producto) {
+    public ResponseEntity<ProductoResponse> actualizar(@PathVariable Long id, @RequestBody ProductoRequest productoRequest) {
         try {
-            Producto productoActualizado = productoService.actualizar(id, producto);
-            return ResponseEntity.ok(productoActualizado);
+            Producto producto = new Producto(null, productoRequest.nombre(), productoRequest.precio());
+            Producto productoActualizado = productoService.actualizar(id,  producto);
+            return ResponseEntity.ok(aResponse(productoActualizado));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.notFound().build();
         }
@@ -61,8 +67,12 @@ public class ProductoController {
     public ResponseEntity<ProductoResponse> crear(@RequestBody ProductoRequest productoRequest) {
         Producto producto = new Producto(null, productoRequest.nombre(), productoRequest.precio());
         Producto nuevoProducto = productoService.crear(producto);
-        ProductoResponse productoResponse = new ProductoResponse(nuevoProducto.id(), nuevoProducto.nombre(),
-                nuevoProducto.precio());
+        ProductoResponse productoResponse = aResponse(nuevoProducto);
         return ResponseEntity.status(201).body(productoResponse);
     }
+
+    private ProductoResponse aResponse(Producto producto) {
+        return new ProductoResponse(producto.id(), producto.nombre(), producto.precio());
+    }
+
 }
