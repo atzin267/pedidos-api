@@ -72,7 +72,7 @@ public class ProductoController {
     }
 
     private ProductoResponse aResponse(Producto producto) {
-        return new ProductoResponse(producto.id(), producto.nombre(), producto.precio());
+        return new ProductoResponse(producto.getId(), producto.getNombre(), producto.getPrecio());
     }
 
 }
